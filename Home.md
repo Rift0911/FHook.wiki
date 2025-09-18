@@ -259,6 +259,66 @@ FHook.hook(onResume).setOrigFunRun(true)
 <h3>E. Device fingerprint touchpoints / 设备指纹关键点</h3>
 <p><code>Settings.Secure.getString(resolver, "android_id")</code> (see Quick Start); extend to other APIs as needed.<br>
 参考 Quick Start 的 <code>ANDROID_ID</code> 示例；可按需扩展至其它指纹相关 API。</p>
+
+<h3>F. Hook constructors / Hook 构造函数</h3>
+<p>Constructors are called during object initialization. Hooking constructors allows monitoring instance creation, modifying initialization parameters, or even replacing the created object. This is useful for tracking instance sources, adjusting initialization states, or injecting mock objects.  
+构造函数在对象初始化时被调用，Hook 构造函数可监控实例创建过程、修改初始化参数，甚至替换创建的对象，适用于跟踪实例来源、调整初始化状态或注入模拟对象等场景。</p>
+
+
+```java
+#### Example: Track and modify object initialization / 示例：跟踪并修改对象初始化
+Take a custom class `User` with a constructor `User(String name, int age)` as an example:  
+以自定义类 `User` 的构造函数 `User(String name, int age)` 为例：
+
+import java.lang.reflect.Constructor;
+
+// Get the constructor (use getDeclaredConstructor for non-public constructors)
+// 获取构造函数（非public构造函数需用getDeclaredConstructor）
+Constructor<User> userCtor = User.class.getDeclaredConstructor(String.class, int.class);
+
+FHook.hook(userCtor)
+    .setOrigFunRun(true) // Run the original constructor
+    .setHookEnter((thiz, args, types, hh) -> {
+        // thiz is null here (instance not created yet)
+        // thiz此处为null（实例尚未创建）
+        String origName = (String) args.get(0);
+        int origAge = (int) args.get(1);
+        Log.d("FHook.Ctor", "Creating User: name=" + origName + ", age=" + origAge);
+        
+        // Modify parameters (e.g., enforce age >= 18)
+        // 修改参数（如强制年龄>=18）
+        if (origAge < 18) {
+            args.set(1, 18);
+            Log.d("FHook.Ctor", "Adjusted age to 18");
+        }
+    })
+    .setHookExit((ret, type, hh) -> {
+        // ret is the created User instance
+        // ret为创建的User实例
+        User user = (User) ret;
+        Log.d("FHook.Ctor", "Created User: " + user.getName() + ", " + user.getAge());
+        
+        // Optional: Replace the instance (if needed)
+        // 可选：替换实例（如需）
+        // return new User("Override", 20); 
+        return ret;
+    })
+    .commit();
+```
+
+#### Key tips / 关键技巧
+
+1. **Obtaining constructors**: Use `Class.getConstructor(Class<?>...)` for public constructors, or `Class.getDeclaredConstructor(Class<?>...)` for non-public (private/protected) ones. Remember to call `setAccessible(true)` if needed.
+   获取构造函数：public 构造函数用`Class.getConstructor(Class<?>...)`，非 public（private/protected）用`Class.getDeclaredConstructor(Class<?>...)`，必要时需调用`setAccessible(true)`。
+2. **thiz in enter callback**: `thiz` is `null` in `setHookEnter` because the instance hasn't been created yet. Use `args` to modify initialization parameters.
+   enter 回调中的`thiz`：由于实例尚未创建，`setHookEnter`中`thiz`为`null`，可通过`args`修改初始化参数。
+3. **Return value in exit callback**: The `ret` in `setHookExit` is the created instance. You can modify its properties or return a completely new instance to replace it.
+   exit 回调的返回值：`setHookExit`中的`ret`为创建的实例，可修改其属性或返回全新实例进行替换。
+4. **Avoid recursion**: Do not create a new instance of the same class in the constructor's hook callback (e.g., `new User(...)` in `setHookExit`), as this may trigger recursive hooks.
+   避免递归：不要在构造函数的 hook 回调中创建同类实例（如`setHookExit`中`new User(...)`），可能引发递归 hook。
+5. **System class constructors**: For system classes (e.g., `Intent`, `Bitmap`), ensure version compatibility. Use `FHookTool.findMethod4Impl` if dealing with proxy classes.
+   系统类构造函数：Hook 系统类（如`Intent`、`Bitmap`）时需注意版本兼容，若为代理类可结合`FHookTool.findMethod4Impl`定位真实实现。
+
 <hr>
 <h2>Page: <strong>Advanced Tips</strong></h2>
 <h1>Advanced Tips / 进阶技巧</h1>
