@@ -1,514 +1,321 @@
+<html><body>
 
-
-# 1) `Home`（首页 / Home）
-
-```markdown
-# FHook 文档 / FHook Docs
-
-> **FHook**：免 Root 的 Android Java 层 HOOK 框架（Android 9+）。  
-> 支持拦截/查看/修改任意 Java 方法的**入参与返回值**，支持**按类/按实例批量 Hook**，覆盖常见系统关键点（类加载、设备指纹、SP 写入、签名读取等）。
-
-> **FHook**: A root-free Android Java-layer HOOK framework (Android 9+).  
-> Intercept/view/modify **arguments & return values** of any Java method, support **class/instance-wide hooks**, and cover common system touchpoints (class loading, device fingerprinting, SharedPreferences writes, signature queries, etc.).
-
-## 快速入口 / Quick Links
-- [[Quick Start]]
-- [[Installation & Versioning]]
-- [[API Reference]]
-- [[Hook Recipes]]
-- [[Advanced Tips]]
-- [[Troubleshooting]]
-- [[Build from Source]]
-- [[Changelog]]
-- [[Security & Ethics]]
-- [[Sponsorship & License]]
-
-> 使用前请阅读 [[Security & Ethics]]。如需商业授权与合作，见 [[Sponsorship & License]]。  
-> Please read [[Security & Ethics]] before use. For commercial licensing & cooperation, see [[Sponsorship & License]].
-```
-
----
-
-# 2) `_Sidebar`（侧边栏 / Sidebar）
-
-```markdown
-### 目录 / Contents
-- [[Home]]
-- [[Quick Start]]
-- [[Installation & Versioning]]
-- [[API Reference]]
-- [[Hook Recipes]]
-- [[Advanced Tips]]
-- [[Troubleshooting]]
-- [[Build from Source]]
-- [[Changelog]]
-- [[Security & Ethics]]
-- [[Sponsorship & License]]
-```
-
----
-
-# 3) `Quick Start`
-
-````markdown
-# Quick Start
-
-> 本页带你 10 分钟完成集成并写出第一个 Hook。/ Get FHook running in 10 minutes.
-
-## 1) 添加仓库 / Add repository (JitPack)
-
-**Groovy – `settings.gradle`**
-```groovy
-dependencyResolutionManagement {
+<h1>FHook Docs / FHook 文档</h1>
+<p><strong>FHook is a root-free Android Java-layer HOOK framework (Android 9+).</strong><br>
+<strong>FHook：免 Root 的 Android Java 层 HOOK 框架（Android 9+）。</strong></p>
+<p>Intercept / inspect / modify arguments and return values of Java methods; support class/instance-wide hooks; cover class loading, device fingerprinting, SharedPreferences writes, signature queries, etc.<br>
+可拦截/查看/修改任意 Java 方法的入参与返回值；支持按类/按实例批量 Hook；覆盖类加载、设备指纹、SharedPreferences 写入、签名读取等关键点。</p>
+<h2>Quick Links / 快速入口</h2>
+<p>[[Quick Start]] · [[Installation &amp; Versioning]] · [[API Reference]] · [[Hook Recipes]] · [[Advanced Tips]] · [[Troubleshooting]] · [[Build from Source]] · [[Changelog]] · [[Security &amp; Ethics]] · [[Sponsorship &amp; License]]<br>
+进入：[[Quick Start]] · [[Installation &amp; Versioning]] · [[API Reference]] · [[Hook Recipes]] · [[Advanced Tips]] · [[Troubleshooting]] · [[Build from Source]] · [[Changelog]] · [[Security &amp; Ethics]] · [[Sponsorship &amp; License]]</p>
+<p>Please read [[Security &amp; Ethics]] before use; for business licensing see [[Sponsorship &amp; License]].<br>
+使用前请阅读 [[Security &amp; Ethics]]；商业授权见 [[Sponsorship &amp; License]]。</p>
+<hr>
+<h2>Page: <strong>_Sidebar</strong></h2>
+<h3>Contents / 目录</h3>
+<ul>
+<li>
+<p>[[Home]]</p>
+</li>
+<li>
+<p>[[Quick Start]]</p>
+</li>
+<li>
+<p>[[Installation &amp; Versioning]]</p>
+</li>
+<li>
+<p>[[API Reference]]</p>
+</li>
+<li>
+<p>[[Hook Recipes]]</p>
+</li>
+<li>
+<p>[[Advanced Tips]]</p>
+</li>
+<li>
+<p>[[Troubleshooting]]</p>
+</li>
+<li>
+<p>[[Build from Source]]</p>
+</li>
+<li>
+<p>[[Changelog]]</p>
+</li>
+<li>
+<p>[[Security &amp; Ethics]]</p>
+</li>
+<li>
+<p>[[Sponsorship &amp; License]]</p>
+</li>
+</ul>
+<hr>
+<h2>Page: <strong>Quick Start</strong></h2>
+<h1>Quick Start / 快速开始</h1>
+<p>Get FHook running in 10 minutes.<br>
+10 分钟跑通 FHook。</p>
+<h3>1) Add repository (JitPack) / 添加仓库（JitPack）</h3>
+<p><strong>Groovy — <code>settings.gradle</code></strong><br>
+<strong>Groovy — <code>settings.gradle</code></strong></p>
+<pre><code class="language-groovy">dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     mavenCentral()
     maven { url 'https://jitpack.io' }
   }
 }
-````
-
-**Kotlin DSL – `settings.gradle.kts`**
-
-```kotlin
-dependencyResolutionManagement {
+</code></pre>
+<p><strong>Kotlin DSL — <code>settings.gradle.kts</code></strong><br>
+<strong>Kotlin DSL — <code>settings.gradle.kts</code></strong></p>
+<pre><code class="language-kotlin">dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     mavenCentral()
     maven(url = "https://jitpack.io")
   }
 }
-```
-
-## 2) 添加依赖 / Add dependency
-
-> 版本跟随你的最新 tag / release，例如 `2.2`（或与 tag 命名一致的 `v2.2`）([[GitHub](https://github.com/Rift0911/FHook)][1])
-
-```groovy
-dependencies {
+</code></pre>
+<h3>2) Add dependency / 添加依赖</h3>
+<p>Use the latest Release/Tag (e.g., <code>2.2</code>; if your tag is <code>v2.2</code>, use <code>v2.2</code>).<br>
+使用最新 Release/Tag（如 <code>2.2</code>；若 Tag 为 <code>v2.2</code>，此处也用 <code>v2.2</code>）。</p>
+<pre><code class="language-groovy">dependencies {
   implementation "com.github.Rift0911:fhook:2.2"
 }
-```
+</code></pre>
+<h3>3) Initialization / 初始化</h3>
+<p>Call early in <code>Application#onCreate()</code> or auto-init in <code>attachBaseContext</code>.<br>
+在 <code>Application#onCreate()</code> 早期调用；或在 <code>attachBaseContext</code> 中自动初始化。</p>
+<pre><code class="language-java">// Manual
+FHook.init(this);
 
-## 3) 初始化 / Initialization
-
-在 `Application#onCreate()` 早期调用；或按自动初始化策略：
-
-```java
-// Manual
-FHook.init(this);              // Application.onCreate()
-
-// Auto via attachBaseContext (见 README 示例)
+// Auto in attachBaseContext
 @Override protected void attachBaseContext(Context base) {
   if (FCFG.IS_APP_INIT_AUTO) {
     FHook.init(base);
   }
   super.attachBaseContext(base);
 }
-```
-
-> `FCFG.IS_APP_INIT_AUTO` 来自配置类（示例代码中展示）。/ `FCFG.IS_APP_INIT_AUTO` appears in your sample config. ([[GitHub](https://github.com/Rift0911/FHook)][1])
-
-## 4) 第一个 Hook / First Hook
-
-```java
-// 以普通方法为例：修改入参与返回值（链式 DSL 来自 FHook.hook(Method)）
-Method m = THook.class.getMethod("fun_I_III", int.class, int.class, int.class);
+</code></pre>
+<h3>4) First Hook / 第一个 Hook</h3>
+<p>Modify arguments and return value (replace with your own demo method).<br>
+修改入参与返回值（将方法名/参数替换为你的 Demo）。</p>
+<pre><code class="language-java">Method m = THook.class.getMethod("fun_I_III", int.class, int.class, int.class);
 FHook.hook(m)
-  .setOrigFunRun(true)                 // 先执行原方法
-  .setHookEnter((thiz, args, types, hh) -> {
-      args.set(0, 6666);               // 改第一个参数
-      android.util.Log.d("FHook","enter args=" + args);
-  })
-  .setHookExit((ret, type, hh) -> {
-      android.util.Log.d("FHook","exit ret=" + ret);
-      return 8888;                     // 强制修改返回值
-  })
+  .setOrigFunRun(true)
+  .setHookEnter((thiz, args, types, hh) -&gt; { args.set(0, 6666); })
+  .setHookExit((ret, type, hh) -&gt; 8888)
   .commit();
-```
+</code></pre>
+<h3>5) System example: spoof ANDROID_ID / 系统示例：伪造 ANDROID_ID</h3>
+<pre><code class="language-java">Method sysGet = Settings.Secure.class.getMethod(
+    "getString", ContentResolver.class, String.class);
 
-## 5) 系统方法示例 / System method example
-
-```java
-// 伪造 ANDROID_ID: Settings.Secure.getString(ContentResolver, String)
-Method sysGet = Settings.Secure.class.getMethod("getString",
-                   ContentResolver.class, String.class);
 FHook.hook(sysGet)
   .setOrigFunRun(true)
-  .setHookEnter((thiz, args, types, hh) -> {
-      String key = (String) args.get(1);
-      hh.extras.put("key", key);       // 在 HookHandle.extras 暂存
-  })
-  .setHookExit((ret, type, hh) -> {
+  .setHookEnter((thiz, args, types, hh) -&gt; hh.extras.put("key", args.get(1)))
+  .setHookExit((ret, type, hh) -&gt; {
       String key = (String) hh.extras.get("key");
       if ("android_id".equalsIgnoreCase(key)) return "a1b2c3d4e5f6a7b8";
       return ret;
   })
   .commit();
-```
+</code></pre>
+<h3>6) Runtime / 运行环境</h3>
+<p>Android 9+ (API 28+), no root; works on real devices &amp; emulators.<br>
+Android 9+（API 28+），免 Root；支持真机与模拟器。<br>
+If targets are obfuscated, add keep rules while debugging.<br>
+目标类若被混淆，调试期建议添加 keep 规则。</p>
+<hr>
+<h2>Page: <strong>Installation &amp; Versioning</strong></h2>
+<h1>Installation &amp; Versioning / 安装与版本</h1>
+<p>Get via JitPack: <code>com.github.Rift0911:fhook:&lt;version&gt;</code>; pin exact versions (e.g., <code>2.2</code>).<br>
+通过 JitPack 获取：<code>com.github.Rift0911:fhook:&lt;version&gt;</code>；建议固定具体版本（如 <code>2.2</code>）。</p>
+<p>Keep “v” consistent with Releases (<code>2.2</code> vs <code>v2.2</code>); recommended flow: update [[Changelog]] → update Wiki → tag/release.<br>
+是否带 <code>v</code> 与 Releases 保持一致；建议流程：更新 [[Changelog]] → 更新 Wiki → 打 Tag/Release。</p>
+<h3>Compatibility (example) / 兼容性（示例）</h3>
 
-> README 建议遇到接口/桥接方法，优先用 `FHookTool.findMethod4Impl` 找实现再 Hook，以提升成功率。/ For bridge/interface methods, use `FHookTool.findMethod4Impl(...)` first. ([[GitHub](https://github.com/Rift0911/FHook)][1])
+FHook | Android | AGP | JDK
+-- | -- | -- | --
+2.2 | 28+ | 8.1–8.6 | 17
+2.1 | 28+ | 8.0–8.5 | 17
 
-## 6) 运行环境 / Runtime
 
-* Android 9+（API 28+）、免 Root；真机/模拟器均可
-* 目标类若受混淆，调试期建议 keep（见 README 附注）([[GitHub](https://github.com/Rift0911/FHook)][1])
-
-````
-
----
-
-# 4) `Installation & Versioning`
-
-```markdown
-# Installation & Versioning
-
-## 获取方式 / How to get
-- JitPack: `com.github.Rift0911:fhook:<version>`
-- 建议固定具体版本（如 `2.2`）而非 `+`，确保可复现构建。
-
-## 版本号规范 / Versioning
-- Tag 是否携带 `v` 请与 Releases 保持一致（如 `2.2` 或 `v2.2`）。
-- 发布流程建议：先更新 [[Changelog]] 与 Wiki，再打 Tag/Release。
-
-## 兼容性矩阵 / Compatibility Matrix (示例)
-| FHook | Android | AGP     | JDK | Notes        |
-|------:|:-------:|:-------:|:---:|--------------|
-| 2.2   | 28+     | 8.1–8.6 | 17  | Stable       |
-| 2.1   | 28+     | 8.0–8.5 | 17  |              |
-
-> NDK/CMake 仅当你本地二开需要，见 [[Build from Source]]。
-````
-
----
-
-# 5) `API Reference`
-
-````markdown
-# API Reference
-
-> 本页对核心类与常用方法进行说明（依据仓库 README 中展示的 API 形态与调用范式）:contentReference[oaicite:5]{index=5}  
-> This page documents the core classes & methods as reflected by public samples in README.
-
----
-
-## 1. 类概览 / Class Overview
-- **`top.feadre.fhook.FHook`**：框架主入口（初始化、全局查询、创建 Hook）。  
-- **`top.feadre.fhook.FHookTool`**：工具方法（如定位接口方法的真实实现 `findMethod4Impl`）。  
-- **`top.feadre.fhook.HookHandle`**：一次 Hook 回调的上下文句柄（含 `extras` 临时存储区等）。  
-- **`top.feadre.fhook.FCFG_fhook` or `FCFG`**：配置项（如 `IS_APP_INIT_AUTO`）。
-
-> 以上命名与职责来自 README 示例与命名约定；若源码中有差异，请以源码注释为准并在本页补充。
-
----
-
-## 2. 初始化 / Initialization
-```java
-boolean FHook.init(Context appContext); // 成功返回 true
-boolean FHook.isInited();               // 是否已初始化
-void    FHook.unInit();                 // 反初始化
-````
-
-* 建议在 `Application#onCreate()` 尽早调用，以覆盖更多早期调用点。
-
----
-
-## 3. 全局操作 / Global Ops
-
-```java
-void FHook.unHookAll();   // 移除所有已安装的 Hook
-void FHook.showHookInfo(); // 打印当前 Hook 状态（用于排查）
-```
-
----
-
-## 4. 创建 Hook / Create a Hook
-
-### 4.1 通过反射方法句柄 / By java.lang.reflect.Method
-
-```java
-FHook.hook(Method target)
-  .setOrigFunRun(boolean runOrig)                 // 是否先执行原方法
-  .setHookEnter((thisObj, args, types, hh) -> {}) // 入口回调
-  .setHookExit((ret, retType, hh) -> ret)         // 出口回调（返回最终结果）
-  .commit();                                      // 安装 Hook
-```
-
-* `args`：可修改的实参数组视图；修改将作用到后续调用。
-* `hh`：`HookHandle`，提供 `extras`（`Map<String,Object>`）用于在 enter/exit 间传递数据。
-* 当 `setOrigFunRun(true)`：先执行原方法，再进入 `setHookExit`；否则直接走 `setHookExit`（可完全短路）。
-
-### 4.2 指定重载（示意） / Specify overload (example)
-
-```java
-Method m = Some.class.getMethod("foo", String.class, int.class);
+<hr>
+<h2>Page: <strong>API Reference</strong></h2>
+<h1>API Reference / API 参考</h1>
+<p>Namespaces: <code>top.feadre.fhook.*</code>. Actual behavior follows your source.<br>
+命名空间：<code>top.feadre.fhook.*</code>。以实际源码为准。</p>
+<h3>Core Classes / 核心类</h3>
+<p><strong><code>FHook</code></strong> — init, global ops, create hooks.<br>
+<strong><code>FHook</code></strong> —— 初始化、全局管理、创建 Hook。</p>
+<p><strong><code>FHookTool</code></strong> — helpers for locating real implementations behind interface/bridge/proxy.<br>
+<strong><code>FHookTool</code></strong> —— 为接口/桥接/代理定位真实实现的辅助工具。</p>
+<p><strong><code>HookHandle</code></strong> — per-call context; <code>extras</code> (Map&lt;String,Object&gt;) for enter→exit data passing.<br>
+<strong><code>HookHandle</code></strong> —— 调用上下文；<code>extras</code>（Map&lt;String,Object&gt;）用于 enter→exit 传值。</p>
+<p><strong><code>FCFG_fhook</code> / <code>FCFG</code></strong> — config (e.g., <code>IS_APP_INIT_AUTO</code>).<br>
+<strong><code>FCFG_fhook</code> / <code>FCFG</code></strong> —— 配置项（如 <code>IS_APP_INIT_AUTO</code>）。</p>
+<h3>Initialization / 初始化</h3>
+<pre><code class="language-java">boolean FHook.init(Context appContext);
+boolean FHook.isInited();
+void    FHook.unInit();
+</code></pre>
+<h3>Global Ops / 全局操作</h3>
+<pre><code class="language-java">void FHook.unHookAll();
+void FHook.showHookInfo();
+</code></pre>
+<h3>Create a Hook (Method-based DSL) / 创建 Hook（基于 Method 的 DSL）</h3>
+<pre><code class="language-java">FHook.hook(Method target)
+  .setOrigFunRun(boolean runOrig)
+  .setHookEnter((thisObj, args, types, hh) -&gt; {})
+  .setHookExit((ret, retType, hh) -&gt; ret)
+  .commit();
+</code></pre>
+<p><code>args</code> is mutable and affects the call; use <code>hh.extras</code> as a temporary register; with <code>setOrigFunRun(false)</code> you can short-circuit the original.<br>
+<code>args</code> 可变且会影响调用；使用 <code>hh.extras</code> 作为临时寄存器；<code>setOrigFunRun(false)</code> 可短路原方法。</p>
+<h3>Overload Selection (example) / 指定重载（示例）</h3>
+<pre><code class="language-java">Method m = Some.class.getMethod("foo", String.class, int.class);
 FHook.hook(m).setHookEnter(...).setHookExit(...).commit();
-```
+</code></pre>
+<h3>FHookTool Helpers (top.feadre.fhook.FHookTool) / FHookTool 辅助功能</h3>
+<p><strong><code>findMethod4Impl(Object instanceOrClass, Method ifaceMethod)</code></strong> — return the actual implementation Method behind interface/bridge/proxy; hook this <code>Method</code> for reliability.<br>
+<strong><code>findMethod4Impl(Object instanceOrClass, Method ifaceMethod)</code></strong> —— 返回接口/桥接/代理背后的真实实现 <code>Method</code>；请 Hook 该实现方法以提升稳定性。<br>
+Use cases: <code>SharedPreferences.Editor</code>, <code>PackageManager</code>, SDK proxies.<br>
+适用：<code>SharedPreferences.Editor</code>、<code>PackageManager</code>、各类 SDK 代理。<br>
+Why: avoids missed hooks, swallowed calls, or recursion.<br>
+原因：避免未命中、被上层吞掉或递归问题。</p>
+<pre><code class="language-java">Method impl = FHookTool.findMethod4Impl(editorInstance, ifaceMethod);
+if (impl != null) {
+  FHook.hook(impl)
+      .setOrigFunRun(true)
+      .setHookEnter((thiz, args, types, hh) -&gt; {/* inspect/mutate */})
+      .setHookExit((ret, rt, hh) -&gt; ret)
+      .commit();
+}
+</code></pre>
+<h3>Guidance / 建议</h3>
+<p>Do not hook <code>Class.forName</code> and <code>ClassLoader.loadClass</code> at the same time (recursion/deadlock risk).<br>
+不要同时 Hook <code>Class.forName</code> 与 <code>ClassLoader.loadClass</code>（有递归/死锁风险）。<br>
+Callbacks run on the calling thread; avoid heavy work on UI thread.<br>
+回调运行在调用线程；UI 线程避免重操作。<br>
+Keep rules for obfuscated targets while debugging.<br>
+被混淆的目标在调试期加 keep。</p>
+<hr>
+<h2>Page: <strong>Hook Recipes</strong></h2>
+<h1>Hook Recipes / 实战菜谱</h1>
+<p>Observe first, then interfere, for stability.<br>
+先观测后介入，更稳定。</p>
+<h3>A. Who is querying signatures (log-only) / 谁在查签名（只打印）</h3>
+<pre><code class="language-java">Method m = android.app.ApplicationPackageManager.class
+    .getMethod("getPackageInfo", String.class, int.class);
 
----
-
-## 5. 工具方法 / FHookTool
-
-```java
-// 定位接口/桥接方法的真实实现，返回可 Hook 的实现 Method
-Method FHookTool.findMethod4Impl(Object instanceOrClass, Method ifaceMethod);
-```
-
-* 用于 `SharedPreferences.Editor`、`PackageManager` 等存在接口代理或桥接场景，能提升 Hook 成功率与稳定性。
-* README 专门提醒“不要直接 Hook 某些桥接/反射入口（如 `Class.forName` / `ClassLoader.loadClass` 同时 Hook 容易递归/死锁；对 `Method.invoke` 等不建议直接 Hook）”([[GitHub](https://github.com/Rift0911/FHook)][1])。
-
----
-
-## 6. 回调上下文 / HookHandle
-
-* `hh.extras`：在 `enter` 与 `exit` 之间传递上下文（如存入 key 再在出口读取）([[GitHub](https://github.com/Rift0911/FHook)][1])。
-* 线程模型：回调运行在**调用线程**；避免在 UI 线程做重操作。([[GitHub](https://github.com/Rift0911/FHook)][1])
-
----
-
-## 7. 限制与建议 / Constraints & Advice
-
-* **互斥建议**：不要同时 Hook `Class.forName(...)` 与 `ClassLoader.loadClass(...)`（存在递归路径风险）。
-* **桥接/反射方法**：优先定位真实实现方法再 Hook（`FHookTool.findMethod4Impl`）。
-* **混淆**：调试期给框架类与必要目标类添加 keep 规则（README 附注中已给出示例）([[GitHub](https://github.com/Rift0911/FHook)][1])。
-
-````
-
----
-
-# 6) `Hook Recipes`
-
-```markdown
-# Hook Recipes / 实战菜谱
-
-> 贴近真实开发与灰盒验证场景，示例默认“先观测后介入”。
-
-## A. 谁在查签名（只打印） / Who queries signatures (log-only)
-```java
-// PackageManager#getPackageInfo(String, int)
-// 打印调用栈片段与目标包名；默认不篡改返回值
-FHook.hook(
-  android.app.ApplicationPackageManager.class.getMethod(
-      "getPackageInfo", String.class, int.class)
-)
-.setOrigFunRun(true)
-.setHookEnter((thiz, args, types, hh) -> {
+FHook.hook(m).setOrigFunRun(true)
+  .setHookEnter((thiz, args, types, hh) -&gt; {
     String pkg = (String) args.get(0);
     int flags  = (int) args.get(1);
-    boolean askSign = ((flags & 0x40) != 0) || ((flags & 0x08000000) != 0); // GET_SIGNATURES/GET_SIGNING_CERTIFICATES
+    boolean askSign = ((flags &amp; 0x40) != 0) || ((flags &amp; 0x08000000) != 0);
     if (askSign) {
       String caller = new Throwable().getStackTrace()[2].toString();
-      android.util.Log.d("FHook.PMS", "caller=" + caller + " getPackageInfo(" + pkg + "," + flags + ")");
+      android.util.Log.d("FHook.PMS",
+          "caller=" + caller + " getPackageInfo(" + pkg + "," + flags + ")");
     }
-})
-.commit();
-````
-
-> 若需“可选替换”签名，可在 `setHookExit` 中读取原返回 `PackageInfo` 并按需构造字段（示意），但请确保合法授权。
-
----
-
-## B. SharedPreferences 写入监控 / Monitor SharedPreferences writes
-
-```java
-// EditorImpl.putString / apply / commit
-Class<?> EDIT = Class.forName("android.app.SharedPreferencesImpl$EditorImpl");
-
-// 真实实现方法：可用 FHookTool.findMethod4Impl 对接口方法定位
+  })
+  .commit();
+</code></pre>
+<p>If you need selective replacement, patch <code>PackageInfo</code> in <code>setHookExit</code> (ensure legal authorization).<br>
+若需可选替换，可在 <code>setHookExit</code> 中构造/修改 <code>PackageInfo</code>（确保合法授权）。</p>
+<h3>B. Monitor SharedPreferences writes / 监控 SharedPreferences 写入</h3>
+<pre><code class="language-java">Class&lt;?&gt; EDIT = Class.forName("android.app.SharedPreferencesImpl$EditorImpl");
 Method putString = EDIT.getDeclaredMethod("putString", String.class, String.class);
-FHook.hook(putString).setOrigFunRun(true).setHookEnter((t, a, ty, hh)->{
-  android.util.Log.d("FHook.SP","putString key="+a.get(0)+" val="+a.get(1));
-}).commit();
+
+FHook.hook(putString).setOrigFunRun(true)
+  .setHookEnter((t, a, ty, hh)-&gt;{
+    android.util.Log.d("FHook.SP","putString key="+a.get(0)+" val="+a.get(1));
+  }).commit();
 
 FHook.hook(EDIT.getDeclaredMethod("apply")).setOrigFunRun(true)
-  .setHookEnter((t,a,ty,hh)->android.util.Log.d("FHook.SP","apply()")).commit();
+  .setHookEnter((t,a,ty,hh)-&gt;android.util.Log.d("FHook.SP","apply()")).commit();
 
 FHook.hook(EDIT.getDeclaredMethod("commit")).setOrigFunRun(true)
-  .setHookEnter((t,a,ty,hh)->android.util.Log.d("FHook.SP","commit()")).commit();
-```
-
----
-
-## C. ClassLoader 延迟 Hook / Lazy-hook via ClassLoader
-
-```java
-// 在目标类加载时机附近再挂具体方法，避免“类尚未加载”失败
-Method loadClass = ClassLoader.class.getDeclaredMethod("loadClass", String.class, boolean.class);
-FHook.hook(loadClass)
-  .setOrigFunRun(true)
-  .setHookExit((ret, ty, hh) -> {
-     if (ret instanceof Class && ((Class<?>)ret).getName().equals("com.target.SomeClass")) {
-        Method m = ((Class<?>)ret).getDeclaredMethod("target");
-        FHook.hook(m).setHookEnter((t,a,ts,h)->{/*...*/}).commit();
+  .setHookEnter((t,a,ty,hh)-&gt;android.util.Log.d("FHook.SP","commit()")).commit();
+</code></pre>
+<h3>C. Lazy hook via ClassLoader / ClassLoader 延迟 Hook</h3>
+<pre><code class="language-java">Method loadClass = ClassLoader.class.getDeclaredMethod("loadClass", String.class, boolean.class);
+FHook.hook(loadClass).setOrigFunRun(true)
+  .setHookExit((ret, ty, hh) -&gt; {
+     if (ret instanceof Class &amp;&amp; ((Class&lt;?&gt;)ret).getName().equals("com.target.SomeClass")) {
+        Method m = ((Class&lt;?&gt;)ret).getDeclaredMethod("target");
+        FHook.hook(m).setHookEnter((t,a,ts,h)-&gt;{/*...*/}).commit();
      }
      return ret;
   })
   .commit();
-```
-
----
-
-## D. Activity 页面追踪 / Page tracing
-
-```java
-Method onResume = android.app.Activity.class.getDeclaredMethod("onResume");
-FHook.hook(onResume).setOrigFunRun(true).setHookEnter((t,a,ts,hh)->{
-  android.util.Log.d("FHook.Page", t.getClass().getName()+"#onResume");
-}).commit();
-```
-
----
-
-## E. 设备指纹关键点 / Device fingerprint touchpoints
-
-* `Settings.Secure.getString(resolver, "android_id")`（见 Quick Start 示例）
-* `Build.getSerial()`、`Settings.Secure.ANDROID_ID`、`TelephonyManager.getDeviceId/SubscriberId`（按需扩展）
-
-````
-
----
-
-# 7) `Advanced Tips`
-
-```markdown
-# Advanced Tips / 进阶技巧
-
-## 1) 桥接/接口方法优先定位实现
-- 使用 `FHookTool.findMethod4Impl(instanceOrClass, ifaceMethod)` 找真实实现再 Hook，显著降低失败率。
-
-## 2) 互斥点避免递归
-- 不建议同时 Hook `Class.forName` 与 `ClassLoader.loadClass`（存在递归路径与死锁风险）。:contentReference[oaicite:10]{index=10}
-
-## 3) `HookHandle.extras` 作为“临时寄存器”
-- 在 enter 保存上下文（如 key、时间戳），在 exit 读取，实现无锁传递。
-
-## 4) 性能与稳定性
-- 只 Hook 必要的方法；批量 Hook 时评估启动时延。
-- 回调运行在**调用线程**：UI 线程慎做重操作（I/O、网络）。:contentReference[oaicite:11]{index=11}
-
-## 5) 混淆与 Keep
-- 调试期可临时 keep 框架类与必要目标类（README 已给出示例）:contentReference[oaicite:12]{index=12}
-````
-
----
-
-# 8) `Troubleshooting`
-
-```markdown
-# Troubleshooting / 故障排查
-
-## A. 找不到类/方法 / Class or method not found
-- 目标类尚未加载：改用[[ClassLoader 延迟 Hook|Hook Recipes#c-classloader-延迟-hook]]。
-- 混淆导致签名不匹配：为目标类/方法增加 keep 或查明真实签名。
-- 重载未精确：用 `getMethod("name", ParamTypes...)` 指定参数类型顺序。
-
-## B. 回调触发但崩溃 / Crashes after callback
-- 返回值类型不兼容：`setHookExit` 返回值需与原方法一致。
-- 修改 `args` 越界或写入不可变对象：先打印验证再修改。
-
-## C. 大量 Hook 导致卡顿 / Many hooks cause jank
-- 缩小覆盖面；对“高频短栈”函数慎重（如日志/反射/类加载桥接）。
-- 必要时在回调内加采样或速率限制。
-
-## D. JitPack 构建问题 / JitPack build issues
-- 栈版本（JDK/AGP）不匹配；参考 [[Installation & Versioning]] 与 [[Build from Source]]。
-```
-
----
-
-# 9) `Build from Source`
-
-````markdown
-# Build from Source
-
-> 若仅作为依赖方通常无需本页；仅当你二开框架或参与贡献时需要。
-
-## 环境（示例）
-- JDK 17
-- Android Gradle Plugin 8.1–8.6
-- （如涉及 native）NDK r27、CMake 3.22+
-
-## 步骤
-```bash
-git clone https://github.com/Rift0911/FHook.git
+</code></pre>
+<h3>D. Activity page tracing / Activity 页面追踪</h3>
+<pre><code class="language-java">Method onResume = android.app.Activity.class.getDeclaredMethod("onResume");
+FHook.hook(onResume).setOrigFunRun(true)
+  .setHookEnter((t,a,ts,hh)-&gt;{
+    android.util.Log.d("FHook.Page", t.getClass().getName()+"#onResume");
+  }).commit();
+</code></pre>
+<h3>E. Device fingerprint touchpoints / 设备指纹关键点</h3>
+<p><code>Settings.Secure.getString(resolver, "android_id")</code> (see Quick Start); extend to other APIs as needed.<br>
+参考 Quick Start 的 <code>ANDROID_ID</code> 示例；可按需扩展至其它指纹相关 API。</p>
+<hr>
+<h2>Page: <strong>Advanced Tips</strong></h2>
+<h1>Advanced Tips / 进阶技巧</h1>
+<p>Resolve implementations via <code>FHookTool.findMethod4Impl(...)</code> before hooking interface/bridge/proxy methods.<br>
+接口/桥接/代理方法先用 <code>findMethod4Impl(...)</code> 找到实现再 Hook。</p>
+<p>Avoid recursion: don’t hook both <code>Class.forName</code> and <code>ClassLoader.loadClass</code>.<br>
+避免递归：不要同时 Hook <code>Class.forName</code> 与 <code>ClassLoader.loadClass</code>。</p>
+<p>Use <code>HookHandle.extras</code> to pass state from enter→exit; avoid member pollution.<br>
+用 <code>HookHandle.extras</code> 在 enter→exit 传递状态，避免成员污染。</p>
+<p>Hook narrowly; be cautious on high-frequency short-stack methods (reflection/logging).<br>
+精准少量 Hook；对高频短栈（反射/日志）谨慎。</p>
+<p>Callbacks run on the calling thread; avoid heavy work on UI thread.<br>
+回调在调用线程执行；UI 线程避免重操作。</p>
+<hr>
+<h2>Page: <strong>Troubleshooting</strong></h2>
+<h1>Troubleshooting / 故障排查</h1>
+<p><strong>Class or method not found</strong> — target not loaded; use lazy hook via ClassLoader; or verify signature / add keep; specify overload types.<br>
+<strong>找不到类/方法</strong> —— 目标类未加载；使用 ClassLoader 延迟 Hook；或校验签名/添加 keep；明确重载参数类型。</p>
+<p><strong>Callback crash</strong> — return type must match original; validate <code>args</code> bounds and mutability.<br>
+<strong>回调崩溃</strong> —— 返回值类型需与原方法一致；校验 <code>args</code> 越界与可变性。</p>
+<p><strong>Jank with many hooks</strong> — narrow coverage; avoid hooking high-frequency tiny methods; sample/ratelimit if needed.<br>
+<strong>大量 Hook 卡顿</strong> —— 缩小范围；避免高频短栈；必要时加采样/限速。</p>
+<p><strong>JitPack build issues</strong> — check JDK/AGP/Gradle versions; see [[Installation &amp; Versioning]] and [[Build from Source]].<br>
+<strong>JitPack 构建问题</strong> —— 检查 JDK/AGP/Gradle 版本；参考 [[Installation &amp; Versioning]] 与 [[Build from Source]]。</p>
+<hr>
+<h2>Page: <strong>Build from Source</strong></h2>
+<h1>Build from Source / 源码构建</h1>
+<p>Environment: JDK 17; AGP 8.1–8.6; (optional) NDK r27 &amp; CMake 3.22+.<br>
+环境：JDK 17；AGP 8.1–8.6；（可选）NDK r27 与 CMake 3.22+。</p>
+<pre><code class="language-bash">git clone https://github.com/Rift0911/FHook.git
 cd FHook
 ./gradlew clean assembleRelease
-````
-
-## 备注
-
-* 如需固定 CI 环境，建议维护 `jitpack.yml`（参见仓库根目录）。([[GitHub](https://github.com/Rift0911/FHook)][1])
-
-````
-
----
-
-# 10) `Changelog`
-
-```markdown
-# Changelog
-
-> 与 Tag / Releases 同步；每个版本标题简洁、条目明确。
-
-## 2.2
-- Optimize register allocation logic
-- Enhance stability for complex/large method hooking
-(参考 README 展示的更新点) :contentReference[oaicite:14]{index=14}
-
-## 2.1
-- Improve wide-register pairing
-- Fix crash in tail-only mode
-
-## 2.0
-- Initial public release (core Java-layer hook)
-````
-
----
-
-# 11) `Security & Ethics`
-
-```markdown
-# Security & Ethics
-
-FHook 仅用于**学习、调试、教学与研究**：
-- 不得用于违反法律法规、平台政策或侵犯他人权益的场景；
-- 使用风险与后果由使用者自行承担；
-- 测试第三方 App 前请取得合法授权，并在可控环境中进行；
-- 避免干扰生产系统与用户数据。
-
-FHook is intended for **educational and research** purposes only.  
-Do not use it in any illegal or non-compliant scenario. You are solely responsible for the risks and consequences.
-```
-
----
-
-# 12) `Sponsorship & License`
-
-```markdown
-# Sponsorship & License
-
-## Sponsorship / 赞助
-- 欢迎 Star ⭐、提交 PR、分享使用经验；
-- 商业合作、定制功能、技术支持：请通过仓库主页的联系方式或 Issues 与我们沟通。
-- 赞助通道见仓库 README（微信/支付宝）:contentReference[oaicite:15]{index=15}
-
-## License / 许可
-- 个人学习研究免费；商业/企业使用需遵守仓库中的 `LICENSE.agent-binary` 与 Apache-2.0。
-- 具体条款以仓库根目录中的许可证文件为准。:contentReference[oaicite:16]{index=16}
-```
-
----
-
-## 放到 Wiki 的最简步骤
-
-1. 仓库顶部 **Wiki → Create the first page**，把 **Home** 内容粘贴保存；
-2. 点 **Add a custom sidebar** 或新建 `_Sidebar`，粘贴侧边栏内容保存；
-3. 依次 **New page** 创建：
-   `Quick Start`、`Installation & Versioning`、`API Reference`、`Hook Recipes`、`Advanced Tips`、`Troubleshooting`、`Build from Source`、`Changelog`、`Security & Ethics`、`Sponsorship & License`，把上面的内容粘进去即可。
-
----
-
-### 说明与来源
-
-* API 形态、配置名与使用范式来自你仓库 README 中的公开片段与示例（如 `FHook.hook(Method).setOrigFunRun().setHookEnter().setHookExit().commit()`、`FHook.unHookAll/showHookInfo`、`FHookTool.findMethod4Impl`、`HookHandle.extras`、`FCFG.IS_APP_INIT_AUTO`、以及“避免同时 Hook `Class.forName` 与 `ClassLoader.loadClass`”等注意事项）。这些都可在你的仓库首页 README 中找到对应表述和代码示例。([[GitHub](https://github.com/Rift0911/FHook)][1])
-
+</code></pre>
+<p>Keep a <code>jitpack.yml</code> if you want a pinned CI environment.<br>
+如需固定 CI 环境可维护 <code>jitpack.yml</code>。</p>
+<hr>
+<h2>Page: <strong>Changelog</strong></h2>
+<h1>Changelog / 更新日志</h1>
+<p><strong>2.2</strong> — Optimize register allocation; enhance stability for complex/large hooks.<br>
+<strong>2.2</strong> —— 优化寄存器分配；增强复杂/大型函数 Hook 的稳定性。</p>
+<p><strong>2.1</strong> — Improve wide-register pairing; fix crash in tail-only mode.<br>
+<strong>2.1</strong> —— 改进宽寄存器配对；修复仅尾部模式崩溃。</p>
+<p><strong>2.0</strong> — Initial public release (core Java-layer hook).<br>
+<strong>2.0</strong> —— 首次公开发布（核心 Java 层 Hook）。</p>
+<hr>
+<h2>Page: <strong>Security &amp; Ethics</strong></h2>
+<h1>Security &amp; Ethics / 安全与合规</h1>
+<p>FHook is intended for <strong>educational and research</strong> purposes only; obtain authorization before testing third-party apps; avoid interfering with production systems or user data.<br>
+FHook 仅用于<strong>学习与研究</strong>；测试第三方 App 前需授权；避免干扰生产系统或用户数据。<br>
+You are solely responsible for risks and consequences.<br>
+使用风险与后果由使用者自行承担。</p>
+<hr>
+<h2>Page: <strong>Sponsorship &amp; License</strong></h2>
+<h1>Sponsorship &amp; License / 赞助与许可</h1>
+<p>Sponsorship: Star, Issues/PRs, share experiences; for business/custom/support, contact via repo homepage or Issues.<br>
+赞助：欢迎 Star、Issue/PR、经验分享；商业/定制/支持请通过仓库主页或 Issues 联系。</p>
+<p>License: free for personal study/research; commercial/enterprise use must comply with repository licenses (e.g., <code>LICENSE.agent-binary</code>, Apache-2.0); repository files are authoritative.<br>
+许可：个人学习研究免费；商业/企业使用需遵守仓库许可证（如 <code>LICENSE.agent-binary</code>、Apache-2.0）；以仓库文件为准。</p></body></html><!--EndFragment-->
+</body>
+</html>
